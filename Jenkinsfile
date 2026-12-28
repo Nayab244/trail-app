@@ -15,13 +15,13 @@ environment {
         }
         stage ('sonarqube analysis') {
         environment {
-            ScannerHome = tool 'valaxy-sonar-scanner'
+            scannerHome = tool 'valaxy-sonar-scanner'
         }
-        steps {
-        withSonarQubeEnv ('valaxy-sonarqube-server') {
-            sh "$(scannerHome)/bin/sonar-scanner"
-        }
-        }
+            steps {
+              withSonarQubeEnv ('valaxy-sonarqube-server') {
+                sh "$(scannerHome)/bin/sonar-scanner"
+              }
+            }
         }
     }
 }
