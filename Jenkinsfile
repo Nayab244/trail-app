@@ -10,7 +10,14 @@ environment {
     stages {
         stage ('build') {
             steps {
-                sh 'mvn clean deploy'
+                sh 'mvn clean deploy -Dmaven.test.skip=true'
+            }
+        }
+        stage('test') {
+            steps {
+                echo "--- Unit test started ---"
+                sh 'mvn surefire-report:report'
+                echo "--- Unit test completed ---"
             }
         }
         stage ('sonarqube analysis') {
