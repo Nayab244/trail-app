@@ -24,7 +24,7 @@ environment {
                ${scannerHome}/bin/sonar-scanner --version
 
                echo "Running SonarQube analysis..."
-               export SONAR_SCANNER_JAVA_OPTS="-Xmx768m"
+               export SONAR_SCANNER_JAVA_OPTS="-Xmx512m"
                ${scannerHome}/bin/sonar-scanner \
                         -Dsonar.projectKey=valaxy01-key_twittertrend \
                         -Dsonar.exclusions=**/target/**,**/*.jar,**/node_modules/**
