@@ -1,4 +1,6 @@
 def registry = 'https://trialzb4nsc.jfrog.io'
+def imageName = 'trialzb4nsc.jfrog.io/galaxy-docker-local/ttrend'
+def version   = '2.1.3'
 pipeline {
     agent {
         node {
@@ -39,7 +41,7 @@ environment {
                 }
             }
         }
-         stage("Jar Publish") {
+        stage("Jar Publish") {
         steps {
             script {
                     echo '<--------------- Jar Publish Started --------------->'
@@ -64,6 +66,27 @@ environment {
             }
         }   
         } 
+        stage(" Docker Build ") {
+        steps {
+          script {
+           echo '<--------------- Docker Build Started --------------->'
+           app = docker.build(imageName+":"+version)
+           echo '<--------------- Docker Build Ends --------------->'
+        }
+      }
+    }
+
+            stage (" Docker Publish "){
+        steps {
+            script {
+               echo '<--------------- Docker Publish Started --------------->'  
+                docker.withRegistry(registry, 'artifact-cred'){
+                    app.push()
+                }    
+               echo '<--------------- Docker Publish Ended --------------->'  
+            }
+        }
+    }   
     }
 }
 
