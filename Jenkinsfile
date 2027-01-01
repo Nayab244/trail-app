@@ -1,6 +1,6 @@
 def registry = 'https://trialzb4nsc.jfrog.io'
 def imageName = 'trialzb4nsc.jfrog.io/galaxy-docker-local/ttrend'
-def version   = '2.1.3'
+def version   = '2.1.4'
 pipeline {
     agent {
         node {
